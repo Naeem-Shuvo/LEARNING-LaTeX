@@ -1,0 +1,98 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{amsmath}
+
+\title{Demo}
+\author{Nemo\thanks{funded by sushils}}
+\date{\today}
+ \begin{document}
+ \maketitle
+ \pagebreak
+ \tableofcontents
+ \pagebreak
+ \listoftables
+ \pagebreak
+ \section{introduction}
+    \subsection{section 1.1}
+      this is a subsec. 
+      \textbf{Bold text}.
+      \textit{italics}
+      \emph{this will be emph}
+      
+      \underline{underlined}
+    \subsection{fonts}
+    \large{Large text} \huge{huge text} 
+    \small{samll txt}
+ \section{section 2}
+\section*{unlisted section}
+\section{lists}
+  \subsection{unordered lists}
+    \begin{itemize}
+        \item first item
+        \item [-=] second item
+        \item[\emph{custom pointer}] custom point
+        \begin{itemize}
+            \item nested item
+        \end{itemize}
+    \end{itemize}
+    \subsection{ordered list}
+      \begin{enumerate}
+          \item item1
+          \begin{enumerate}
+              \item nested item
+          \end{enumerate}
+          \begin{itemize}
+              \item nested undordere
+              
+          \end{itemize}
+      \end{enumerate}
+   \section{tables}
+     \subsection{basic table}
+     \begin{tabular}{|c|c|r|}
+     \hline
+          c1 & c2 & c3\\
+          \hline
+          c4 &c5 basix &c6 part\\
+          \cline{1-2}
+          c7& c8 &c9\\
+          \hline
+     \end{tabular}
+      \subsection{multi column}
+      \begin{tabular}{|c|c|c|}
+           \hline
+        cell1&cell2&cell3\\
+        \hline
+        cell4 & \multicolumn{2}{|c|}{merged cols}\\
+        \cline{1-2}
+        cell5&cell6&cell7\\
+        \hline
+      \end{tabular}
+      \subsection{multi row}
+      \begin{tabular}{|c|c|c|}
+           \hline
+           c11&c12&c13\\
+           \hline
+           c22& \multirow{2}{*}{c21} &c23\\
+           \cline{1-1}
+           c31&&c32\\
+           \hline
+      \end{tabular}
+      \subsection{custom table}
+        \begin{table}[H]
+        \centering
+        \begin{tabular}{|c|c|c|}
+        \hline
+           c11&c12&c13\\
+           \hline
+           c22& \multirow{2}{*}{c21} &c23\\
+           \cline{1-1}
+           c31&&c32\\
+           \hline
+        \end{tabular}
+        \end{table}
+       
+      
+ \end{document}
