@@ -1,0 +1,164 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm} % Required for theorem/proof environments
+\usepackage{booktabs} % Required for professional table rules
+
+\title{Comprehensive LaTeX Demo}
+\author{Nemo}
+\date{\today}
+
+%mukhosto koro
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\listoftables
+\pagebreak
+\section{intro}
+  \subsection{Section 1.1: Text Formatting}
+  This is a subsection. Bold text. \textbf{Quickbold}. \textit{italics}. 1 this will be \emph{emphasized}.
+  \underline{underlined}.
+  \subsection{Fonts}
+  \Large{large text} . \Huge{huge txt}, \tiny{little txt} \small{smol txt}
+\section{Section 2}
+\section*{unlisted}
+This section uses an asterisk to prevent it from appearing in the Table of Contents
+\section{Lists}
+\subsection{Unordered Lists}
+   \begin{itemize}
+       \item first item
+       \item [--]  second item
+       \item [description] This is the description
+       \begin{itemize}
+           \item nested 
+       \end{itemize}
+   \end{itemize}
+\subsection{Ordered List}
+  \begin{enumerate}
+      \item item 1
+      \begin{enumerate}
+          \item  nested item 1
+      \end{enumerate}
+      \begin{itemize}
+          \item unordered
+      \end{itemize}
+  \end{enumerate}
+
+\section{tables}
+
+   \subsection{Basic Tabular}
+      \begin{tabular}{|c|c|c|}
+      
+           \hline
+           cell1 & cell2 &cell3\\
+           \hline
+            cell1 & cell2 &cell3\\
+            \cline{1-2}
+             cell1 & cell2 &cell3\\
+             \hline
+      \end{tabular}
+      
+    \subsection{Multi Column}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        cell1&cell2&cell3\\
+        \hline
+        \multicolumn{2}{|c|}{merged shit}& cell2\\
+        \hline
+        1&2&3\\
+        \cline{1-2}
+        cell7&cell3&cell4\\        
+        \hline
+        
+    \end{tabular}
+
+    \subsection{multirow}
+      \begin{tabular}{|c|c|c|}
+      \hline
+           c11&c12&c13  \\
+           \hline
+           \multirow{2}{*}{c21}&c22&c23\\
+           \cline{2-3}
+           &c32&c33\\
+           \hline
+      \end{tabular}
+
+      \subsection{Custom Table with Booktabs}
+      \begin{table}[H]
+      \centering
+         \begin{tabular}{llr}
+              \toprule
+      \multicolumn{2}{c}{architecture structure}\\
+      \cmidrule(r){1-2}
+      Network Name & toplogy & parameter\\
+      \midrule
+      res& cnn&bbc\\
+      vidbox& midbox& niggasan\\
+      \bottomrule
+         \end{tabular}
+       \caption{ Example table utilizing booktabs for cleaner, publication-ready for
+matting}
+      \end{table}
+
+\section{Equations and Mathematics}
+  \subsection{basics}
+  This is an equation demo. We have the variables $X$ and $Y_{ij$ and $Z^5$. $a \qquad b\;c $
+
+    \begin{equation}
+        X=Y_{ij}+Z^55
+    \end{equation}
+    \begin{equation*}
+        a&=\frac{cd}{ef}
+    \end{equation*}
+    \begin{equation}
+        \begin{align}
+            x &=a+a+b+c+c+c\\
+        &=2a+b+3c
+        \end{align}
+    \end{equation}
+    \begin{align}
+        
+    $$\mathcal{N}{(x,\mu,\sigma)}&=\frac{1}{2\sqrt{\pi}\sigma^2}e^{-\frac{(x_i-\mu)^2}{2\sigma^2}$$
+
+    $$
+    |x|&=\begin{cases}
+        x &\text{if } x\geq0\\
+        -x &\text{if } x<0\\
+    \end{cases}
+    $$
+    \end{align}
+    \subsection{ Advanced: Matrices and Summations}
+    Large matrices and complex summations are heavily used in linear algebra and optimization problems.
+    $$
+    w=\begin{bmatrix}
+        w_{11} &w_{12}& \cdots &w_{1n}\\
+        \vdots & \vdots &\ddots{} &\vdots\\
+        w_{11} &w_{12}& \cdots &w_{1n}\\
+    \end{bmatrix}
+    $$
+    $$
+    \mathcal{L}=-\frac{1}{N}\sum_{i=1}^{c} y_(i,e)\log(\hat{y_{i,c}})
+    $$
+\section{ Theorems and Proofs}
+When drafting structural proofs or algorithmic logic, the \texttt{amsthm} package provides
+excellent predefined environments.
+
+\begin{lemma}(Graph Representability)
+ Every tree $T = (V,E)$ is a Pairwise Compati
+bility Graph (PCG).
+    
+\end{lemma}
+\begin{proof}
+     Let T be a tree. By definition, there exists a non-negative edge weight assignment $w : E \rightarrow \mathbb{R^+}$ and a real interval $[L,U]$ such that two vertices $u,v \in V$ are
+adjacent in the PCG if and only if the path distance $d_T(u,v)$ falls within $[L,U]$. The
+detailed construction follows directly from the properties of distance metrics in acyclic
+graphs.
+\end{proof}
+\end{document}
